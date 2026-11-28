@@ -1,0 +1,36 @@
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/car_rental?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true}
+    username: ${DB_USER:car_rental}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  servlet.multipart:
+    max-file-size: 5MB
+    max-request-size: 26MB
+  task.scheduling.pool.size: 4
+management.endpoints.web.exposure.include: health
+app:
+  frontend: ${FRONTEND_ORIGIN:http://localhost:5173}
+  jwt-secret: ${JWT_SECRET}
+  cookie-secure: ${COOKIE_SECURE:true}
+  cookie-same-site: ${COOKIE_SAME_SITE:Lax}
+  zone: ${RENTAL_TIME_ZONE:Asia/Kolkata}
+  hold-minutes: ${BOOKING_HOLD_MINUTES:20}
+  bootstrap-email: ${BOOTSTRAP_ADMIN_EMAIL:}
+  bootstrap-password: ${BOOTSTRAP_ADMIN_PASSWORD:}
+  razorpay-key: ${RAZORPAY_KEY_ID:}
+  razorpay-secret: ${RAZORPAY_KEY_SECRET:}
+  razorpay-webhook: ${RAZORPAY_WEBHOOK_SECRET:}
+  cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+  cloud-key: ${CLOUDINARY_API_KEY:}
+  cloud-secret: ${CLOUDINARY_API_SECRET:}

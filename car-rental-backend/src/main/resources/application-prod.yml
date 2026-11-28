@@ -1,0 +1,6 @@
+app:
+  cookie-secure: true
+server:
+  error:
+    include-message: never
+    include-stacktrace: never
